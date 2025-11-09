@@ -1,6 +1,6 @@
 :root {
   box-sizing: border-box;
-  height: 100%;
+  height: 100dvh;
   color-scheme: light dark;
   font-size: 16px;
   --orange-highlight: #ff4f00;
@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--page-background);
   padding: 0;
-  height: 100%;
+  height: 100dvh;
   color: var(--text);
   font-weight: 300;
   line-height: 1.4;
@@ -31,28 +31,28 @@ body {
 }
 
 .wrapper {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   box-sizing: border-box;
-  margin: 0 auto;
+  margin-inline: auto;
   padding: var(--spacing);
-  width: 100%;
-  min-width: 345px; /* iPhone SE width */
-  max-width: calc(40 * var(--spacing));
-  min-height: 100%;
+  inline-size: 100%;
+  min-inline-size: 345px; /* iPhone SE width */
+  max-inline-size: calc(40 * var(--spacing));
+  min-block-size: 100dvh;
 }
 
 a {
   color: var(--link);
-}
 
-a:visited {
-  color: var(--visited-link);
-}
+  &:visited {
+    color: var(--visited-link);
+  }
 
-a:hover,
-a:focus {
-  color: var(--highlighted-link);
+  &:hover,
+  &:focus {
+    color: var(--highlighted-link);
+  }
 }
 
 strong {
@@ -64,226 +64,225 @@ em {
 }
 
 header {
-  flex-grow: 0;
-  flex-shrink: 0;
-  border-top: var(--spacing) solid var(--content-background);
-  border-bottom: calc(0.2 * var(--spacing)) solid var(--page-background);
-  border-top-right-radius: var(--spacing);
-  border-top-left-radius: var(--spacing);
+  border-block-start: var(--spacing) solid var(--content-background);
+  border-block-end: calc(0.2 * var(--spacing)) solid var(--page-background);
+  border-start-start-radius: var(--spacing);
+  border-start-end-radius: var(--spacing);
   background: var(--content-background);
-  padding: 0 var(--spacing) var(--spacing);
+  padding-inline: var(--spacing);
+  padding-block-start: 0;
+  padding-block-end: var(--spacing);
   --navigation-separator-font-size: 1.1rem;
   font-size: 1.2rem;
-}
 
-header h1 {
-  margin: 0;
-  padding: 0;
-  font-size: inherit;
-}
+  & h1 {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
 
-header h1,
-header nav {
-  display: inline;
-}
+    &::after {
+      content: '\002008/\002008';
+      color: var(--navigation-separator);
+      font-size: var(--navigation-separator-font-size);
+    }
+  }
 
-header h1::after {
-  content: '\002008/\002008';
-  color: var(--navigation-separator);
-  font-size: var(--navigation-separator-font-size);
-}
+  & h1,
+  & nav {
+    display: inline;
+  }
 
-header a {
-  border-radius: calc(0.2 * var(--spacing));
-  color: var(--text);
-  text-decoration: none;
-  text-wrap: nowrap;
-}
+  & a {
+    border-radius: calc(0.2 * var(--spacing));
+    color: var(--text);
+    text-decoration: none;
+    text-wrap: nowrap;
 
-header a::before,
-header a::after {
-  content: '\002009';
-}
+    &::before,
+    &::after {
+      content: '\002009';
+    }
 
-header a:visited {
-  color: inherit;
-}
+    &:visited {
+      color: inherit;
+    }
 
-header a:hover,
-header a:focus {
-  background: var(--orange-faded);
-  color: white;
-}
+    &:hover,
+    &:focus {
+      background: var(--orange-faded);
+      color: white;
+    }
 
-header a.current {
-  background: var(--orange-highlight);
-  color: white;
-}
+    &.current {
+      background: var(--orange-highlight);
+      color: white;
 
-header a.current:hover,
-header a.current:focus {
-  text-decoration: none;
-}
+      &:hover,
+      &:focus {
+        text-decoration: none;
+      }
+    }
+  }
 
-header nav ul {
-  display: inline;
-  padding: 0;
-}
+  & nav ul {
+    display: inline;
+    padding: 0;
+  }
 
-header nav li {
-  display: inline;
-  list-style: none;
-}
+  & nav li {
+    display: inline;
+    list-style: none;
 
-header nav li:not(:last-child)::after {
-  content: '\002008/\002008';
-  color: var(--navigation-separator);
-  font-weight: bold;
-  font-size: var(--navigation-separator-font-size);
+    &:not(:last-child)::after {
+      content: '\002008/\002008';
+      color: var(--navigation-separator);
+      font-weight: bold;
+      font-size: var(--navigation-separator-font-size);
+    }
+  }
 }
 
 main {
-  flex-grow: 1;
   background: var(--content-background);
-  padding: 0 var(--spacing);
+  padding-inline: var(--spacing);
   font-size: 1.32rem;
   text-wrap: pretty;
-}
 
-main abbr {
-  text-decoration: none;
-}
+  & abbr {
+    text-decoration: none;
+  }
 
-main h1,
-main h2,
-main h3 {
-  margin-block-end: 0;
-  font-weight: bold;
-}
+  & h1,
+  & h2,
+  & h3 {
+    margin-block-end: 0;
+    font-weight: bold;
+    text-wrap: balance;
+  }
 
-main h1 + p,
-main h2 + p,
-main h3 + p {
-  margin-block-start: calc(0.25 * var(--spacing));
-}
+  & h1 + p,
+  & h2 + p,
+  & h3 + p {
+    margin-block-start: calc(0.25 * var(--spacing));
+  }
 
-main article h1:first-of-type {
-  display: none;
-}
+  & article h1:first-of-type {
+    display: none;
 
-main article h1:first-of-type + p {
-  margin-block-start: var(--spacing);
-}
+    & + p {
+      margin-block-start: var(--spacing);
+    }
+  }
 
-main h1 {
-  font-size: 2.4rem;
-}
+  & h1 {
+    font-size: 2.4rem;
+  }
 
-main h2 {
-  font-size: 1.8rem;
-}
+  & h2 {
+    font-size: 1.8rem;
 
-main h2 + p {
-  margin-block-start: calc(0.65rem + 0.25 * var(--spacing));
-}
+    & + p {
+      margin-block-start: calc(0.65rem + 0.25 * var(--spacing));
+    }
 
-main h3 {
-  font-size: 1.4rem;
-}
+    &::before {
+      content: '❦\0000A0';
+      color: var(--navigation-separator);
+    }
+  }
 
-main h2::before {
-  content: '❦\0000A0';
-  color: var(--navigation-separator);
-}
+  & h3 {
+    font-size: 1.4rem;
 
-main h3::before {
-  content: '❦\0000A0';
-  color: inherit;
-}
+    &::before {
+      content: '❦\0000A0';
+      color: inherit;
+    }
+  }
 
-main :target::before {
-  content: '➜\0000A0';
-  color: var(--orange-highlight);
-}
+  & :target::before {
+    content: '➜\0000A0';
+    color: var(--orange-highlight);
+  }
 
-main img {
-  float: right;
-  box-sizing: border-box;
-  margin: 0 0 calc(0.5 * var(--spacing)) calc(0.5 * var(--spacing));
-  border-radius: var(--spacing);
-  max-width: 50%;
-  height: auto;
-}
+  & img {
+    float: inline-end;
+    box-sizing: border-box;
+    margin-inline-start: calc(0.5 * var(--spacing));
+    margin-inline-end: 0;
+    margin-block-start: 0;
+    margin-block-end: calc(0.5 * var(--spacing));
+    border-radius: var(--spacing);
+    max-inline-size: 50%;
+    block-size: auto;
+  }
 
-main ul {
-  padding-left: var(--spacing);
-}
+  & ul {
+    padding-inline-start: var(--spacing);
+  }
 
-main hr {
-  margin: var(--spacing) 0;
-  border: none;
-  height: auto;
-}
+  & hr {
+    margin-block: var(--spacing);
+    border: none;
+    block-size: auto;
 
-main hr::before {
-  content: '✱\0000A0✱\0000A0✱';
-  color: var(--navigation-separator);
-  font-size: 0.75rem;
-  text-align: center;
+    &::before {
+      content: '✱\0000A0✱\0000A0✱';
+      color: var(--navigation-separator);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+  }
 }
 
 footer {
-  flex-grow: 0;
-  flex-shrink: 0;
-  margin-bottom: var(--spacing);
-  border-top: calc(0.2 * var(--spacing)) solid var(--page-background);
-  border-bottom: var(--spacing) solid var(--content-background);
-  border-bottom-right-radius: var(--spacing);
-  border-bottom-left-radius: var(--spacing);
+  margin-block-end: var(--spacing);
+  border-block-start: calc(0.2 * var(--spacing)) solid var(--page-background);
+  border-block-end: var(--spacing) solid var(--content-background);
+  border-end-start-radius: var(--spacing);
+  border-end-end-radius: var(--spacing);
   background: var(--content-background);
-  padding: var(--spacing) var(--spacing) 0;
+  padding-inline: var(--spacing);
+  padding-block-start: var(--spacing);
+  padding-block-end: 0;
   font-size: 0.95rem;
 }
 
-@media screen and (max-width: 430px) {
-  body {
-    background: var(--content-background);
-  }
-
+@media screen and (max-width: 480px) {
   .wrapper {
     padding: 0;
   }
 
   header {
-    border-top-right-radius: 0;
-    border-top-left-radius: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
     font-size: 1.1rem;
   }
 
   main {
     font-size: 1.1rem;
-  }
 
-  main h1 {
-    font-size: 1.4rem;
-  }
+    & h1 {
+      font-size: 1.4rem;
+    }
 
-  main h2 {
-    font-size: 1.3rem;
-  }
+    & h2 {
+      font-size: 1.3rem;
+    }
 
-  main h3 {
-    font-size: 1.2rem;
-  }
+    & h3 {
+      font-size: 1.2rem;
+    }
 
-  main img {
-    max-width: 40%;
+    & img {
+      max-inline-size: 40%;
+    }
   }
 
   footer {
     margin: 0;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
     font-size: 0.8rem;
   }
 }
