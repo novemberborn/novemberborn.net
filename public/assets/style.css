@@ -3,6 +3,9 @@
   height: 100dvh;
   color-scheme: light dark;
   font-size: 16px;
+  line-height: 1.15;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --orange-highlight: #ff4f00;
   --orange-faded: #fe9565;
   --page-background: #8f95d3;
@@ -61,6 +64,14 @@ strong {
 
 em {
   font-style: italic;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+}
+
+img {
+  border-style: none;
 }
 
 header {
