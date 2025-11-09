@@ -10,6 +10,19 @@
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="mask-icon" href="/assets/mask-icon.svg" color="#ff4f00">
   <script type="module" src="/assets/email.js" async></script>
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "source": "document",
+          "where": {
+            "href_matches": "/*"
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
