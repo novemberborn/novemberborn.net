@@ -1,6 +1,10 @@
-:root {
+*,
+::before,
+::after {
   box-sizing: border-box;
-  height: 100dvh;
+}
+
+:root {
   color-scheme: light dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -19,11 +23,9 @@
 }
 
 body {
-  box-sizing: border-box;
   margin: 0;
   background: var(--page-background);
   padding: 0;
-  height: 100dvh;
   color: var(--text);
   font-weight: 300;
   line-height: 1.4;
@@ -34,7 +36,6 @@ body {
 .wrapper {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  box-sizing: border-box;
   margin-inline: auto;
   padding: var(--spacing);
   inline-size: 100%;
@@ -200,7 +201,6 @@ main {
 
   & img {
     float: inline-end;
-    box-sizing: border-box;
     margin-inline-start: calc(0.5 * var(--spacing));
     margin-inline-end: 0;
     margin-block-start: 0;
