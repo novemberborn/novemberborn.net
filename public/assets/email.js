@@ -1,7 +1,7 @@
 // Inspired by
-// <http://pingturtle.com/home/post/cloudflare-email-protection-decoder>.
+// <https://pingturtle.com/home/post/cloudflare-email-protection-decoder>.
 function decode(input) {
-  const bytes = Uint8Array.from(input.match(/../g).map((byte) => Number.parseInt(byte, 16)))
+  const bytes = Uint8Array.fromHex(input)
   const key = bytes.at(0)
   const encoded = bytes.subarray(1)
   const decoded = encoded.map((byte) => byte ^ key)

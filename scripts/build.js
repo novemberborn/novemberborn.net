@@ -16,17 +16,24 @@ const markdown = markdownFactory({
     level: Number.MAX_SAFE_INTEGER, // Disable automatic anchor generation.
   })
 
+const ROOT = path.resolve(import.meta.dirname, '..')
+const PUBLIC = path.join(ROOT, 'public')
+const CONTENT = path.join(ROOT, 'content')
+
 const PREFETCH_PATHS = ['/', '/work', '/open-source']
 
 // Load the layout template.
-const LAYOUT = await fs.readFile('layouts/layout.html', 'utf8')
+const LAYOUT = await fs.readFile(path.join(ROOT, 'layouts/layout.html'), 'utf8')
 
 // Render the layout with the given content, title and pathname.
 function render({ title, pathname, description, content }) {
-  const layout = new JSDOM(LAYOUT, {})
+  const layout = new JSDOM(LAYOUT)
 
   // Remove any whitespace-only text nodes from the layout and otherwise normalize them.
-  const walker = layout.window.document.createTreeWalker(layout.window.document.documentElement, 4)
+  const walker = layout.window.document.createTreeWalker(
+    layout.window.document.documentElement,
+    layout.window.NodeFilter.SHOW_TEXT,
+  )
   const textNodes = []
   while (walker.nextNode()) {
     textNodes.push(walker.currentNode)
@@ -35,14 +42,14 @@ function render({ title, pathname, description, content }) {
   for (const textNode of textNodes) {
     if (textNode.nodeValue.trim() === '') {
       textNode.remove()
-    } else if (/\s+/m.test(textNode.nodeValue)) {
-      textNode.nodeValue = textNode.nodeValue.replaceAll(/\s+/gm, ' ')
+    } else if (/\s+/v.test(textNode.nodeValue)) {
+      textNode.nodeValue = textNode.nodeValue.replaceAll(/\s+/gv, ' ')
     }
   }
 
   // Customize document title.
   if (title) {
-    layout.window.document.title = `${title}\u2008·\u2008${layout.window.document.title}`
+    layout.window.document.title = `${title}\u{2008}·\u{2008}${layout.window.document.title}`
   }
 
   // Set the canonical URL.
@@ -73,7 +80,8 @@ function render({ title, pathname, description, content }) {
   }
 
   // Highlight the current page in the navigation.
-  const currentAnchor = layout.window.document.querySelector(`header a[href="${pathname}"]`)
+  const { CSS } = layout.window
+  const currentAnchor = layout.window.document.querySelector(`header a[href="${CSS.escape(pathname)}"]`)
   currentAnchor?.classList.add('current')
 
   // Insert the content.
@@ -84,13 +92,13 @@ function render({ title, pathname, description, content }) {
 }
 
 // Remove previously published content.
-for await (const entry of fs.glob('public/**/*.html')) {
-  await fs.rm(entry)
+for await (const entry of fs.glob('**/*.html', { cwd: PUBLIC })) {
+  await fs.rm(path.join(PUBLIC, entry))
 }
 
 // Publish default 404 page.
 await fs.writeFile(
-  'public/404.html',
+  path.join(PUBLIC, '404.html'),
   render({
     title: '404 Not Found',
     content: `<h1>Not found</h1>
@@ -102,14 +110,14 @@ await fs.writeFile(
 const FRONT_MATTER_START = '---\n'
 const FRONT_MATTER_END = '\n---\n'
 
-for await (const contentPath of fs.glob('content/**/*.md')) {
-  const pathname = contentPath.replace(/^content\//, '/').replace(/\.md$/, '')
+for await (const contentPath of fs.glob('**/*.md', { cwd: CONTENT })) {
+  const pathname = `/${contentPath.replace(/\.md$/v, '')}`
   const options = {
     filename: `${pathname}.html`,
     pathname,
   }
 
-  const rawContent = await fs.readFile(contentPath, 'utf8')
+  const rawContent = await fs.readFile(path.join(CONTENT, contentPath), 'utf8')
   let markdownContent = rawContent
   if (rawContent.startsWith(FRONT_MATTER_START) && rawContent.includes(FRONT_MATTER_END)) {
     const endIndex = rawContent.indexOf(FRONT_MATTER_END)
@@ -130,6 +138,6 @@ for await (const contentPath of fs.glob('content/**/*.md')) {
 
   const htmlContent = markdown.render(markdownContent)
   const dirname = path.dirname(options.filename)
-  await fs.mkdir(`public/${dirname}`, { recursive: true })
-  await fs.writeFile(`public/${options.filename}`, render({ title, ...options, content: htmlContent }))
+  await fs.mkdir(path.join(PUBLIC, dirname), { recursive: true })
+  await fs.writeFile(path.join(PUBLIC, options.filename), render({ title, ...options, content: htmlContent }))
 }
