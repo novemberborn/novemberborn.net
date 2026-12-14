@@ -19,9 +19,17 @@
   },
   "homepage": "https://github.com/novemberborn/novemberborn.net#readme",
   "license": "UNLICENSED",
-  "volta": {
-    "node": "24.11.0",
-    "npm": "11.6.2"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "error"
+    }
   },
   "devDependencies": {
     "globals": "^16.5.0",
