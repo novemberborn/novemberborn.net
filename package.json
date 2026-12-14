@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "scripts/build.js",
-    "build:watch": "nodemon scripts/build.js",
+    "build:watch": "node --watch-path=scripts --watch-path=layouts --watch-path=content scripts/build.js",
     "start": "serve public/",
     "test": "prettier --check . && xo"
   },
@@ -37,7 +37,6 @@
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0",
     "markdown-it-attrs": "^4.3.1",
-    "nodemon": "^3.1.10",
     "prettier": "^3.6.2",
     "prettier-plugin-css-order": "^2.1.2",
     "serve": "^14.2.5",
