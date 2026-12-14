@@ -1,28 +1,17 @@
 {
-  "private": true,
   "name": "@novemberborn/website",
   "version": "2.0.0",
+  "private": true,
   "description": "Behind the scenes of https://novemberborn.net/",
-  "type": "module",
-  "scripts": {
-    "build": "scripts/build.js",
-    "build:watch": "node --watch-path=scripts --watch-path=layouts --watch-path=content scripts/build.js",
-    "start": "serve public/",
-    "test": "prettier --check . && xo"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/novemberborn/novemberborn.net.git"
-  },
-  "bugs": {
-    "url": "https://github.com/novemberborn/novemberborn.net/issues"
-  },
-  "homepage": "https://github.com/novemberborn/novemberborn.net#readme",
   "license": "UNLICENSED",
+  "repository": "github:novemberborn/novemberborn.net",
+  "homepage": "https://github.com/novemberborn/novemberborn.net#readme",
+  "bugs": "https://github.com/novemberborn/novemberborn.net/issues",
+  "type": "module",
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24.24.0",
+      "version": "26.15.0",
       "onFail": "error"
     },
     "packageManager": {
@@ -31,16 +20,22 @@
       "onFail": "error"
     }
   },
+  "scripts": {
+    "build": "scripts/build.js",
+    "build:watch": "node --watch-path=scripts --watch-path=layouts --watch-path=content scripts/build.js",
+    "start": "serve public/",
+    "test": "prettier --check . && xo"
+  },
   "devDependencies": {
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "markdown-it": "^15.0.3",
     "markdown-it-anchor": "^10.1.0",
     "markdown-it-attrs": "^5.0.1",
-    "prettier": "^3.6.2",
-    "prettier-plugin-css-order": "^2.1.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-css-order": "^2.2.0",
     "serve": "^14.2.8",
-    "xo": "^1.2.3",
+    "xo": "^5.0.1",
     "yaml": "^2.9.1"
   }
 }
