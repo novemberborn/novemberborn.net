@@ -2,8 +2,6 @@
   box-sizing: border-box;
   height: 100dvh;
   color-scheme: light dark;
-  font-size: 16px;
-  line-height: 1.15;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   --orange-highlight: #ff4f00;
@@ -58,22 +56,6 @@ a {
   }
 }
 
-strong {
-  font-weight: bold;
-}
-
-em {
-  font-style: italic;
-}
-
-abbr[title] {
-  text-decoration: underline dotted;
-}
-
-img {
-  border-style: none;
-}
-
 header {
   border-block-start: var(--spacing) solid var(--content-background);
   border-block-end: calc(0.2 * var(--spacing)) solid var(--page-background);
@@ -92,7 +74,7 @@ header {
     font-size: inherit;
 
     &::after {
-      content: '\002008/\002008';
+      content: '\2008/\2008';
       color: var(--navigation-separator);
       font-size: var(--navigation-separator-font-size);
     }
@@ -111,7 +93,7 @@ header {
 
     &::before,
     &::after {
-      content: '\002009';
+      content: '\2009';
     }
 
     &:visited {
@@ -145,7 +127,7 @@ header {
     list-style: none;
 
     &:not(:last-child)::after {
-      content: '\002008/\002008';
+      content: '\2008/\2008';
       color: var(--navigation-separator);
       font-weight: bold;
       font-size: var(--navigation-separator-font-size);
@@ -197,7 +179,7 @@ main {
     }
 
     &::before {
-      content: '❦\0000A0';
+      content: '❦\A0';
       color: var(--navigation-separator);
     }
   }
@@ -206,13 +188,13 @@ main {
     font-size: 1.4rem;
 
     &::before {
-      content: '❦\0000A0';
+      content: '❦\A0';
       color: inherit;
     }
   }
 
   & :target::before {
-    content: '➜\0000A0';
+    content: '➜\A0';
     color: var(--orange-highlight);
   }
 
@@ -238,7 +220,7 @@ main {
     block-size: auto;
 
     &::before {
-      content: '✱\0000A0✱\0000A0✱';
+      content: '✱\A0✱\A0✱';
       color: var(--navigation-separator);
       font-size: 0.75rem;
       text-align: center;
@@ -259,7 +241,7 @@ footer {
   font-size: 0.95rem;
 }
 
-@media screen and (max-width: 480px) {
+@media (width <= 480px) {
   .wrapper {
     padding: 0;
   }
