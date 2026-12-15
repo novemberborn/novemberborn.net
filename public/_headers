@@ -1,3 +1,16 @@
-/*
+# Pages are cached briefly so repeat navigations and prefetches don't hit the network. Deploys can take this long to show up.
+# Preload the stylesheet and script for pages only, not for every asset.
+/
+  Cache-Control: public, max-age=300
+  Link: </assets/style.css>; rel=preload; as=style
+  Link: </assets/email.js>; rel=preload; as=modulepreload
+
+/work
+  Cache-Control: public, max-age=300
+  Link: </assets/style.css>; rel=preload; as=style
+  Link: </assets/email.js>; rel=preload; as=modulepreload
+
+/open-source
+  Cache-Control: public, max-age=300
   Link: </assets/style.css>; rel=preload; as=style
   Link: </assets/email.js>; rel=preload; as=modulepreload
