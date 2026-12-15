@@ -283,7 +283,8 @@ footer {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Skip on touch devices: Safari's floating toolbar leaves the transition overlay shorter than the screen, cutting off the page. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   @view-transition {
     navigation: auto;
   }
