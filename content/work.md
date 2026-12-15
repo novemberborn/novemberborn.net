@@ -1,8 +1,10 @@
 # Work
 
-I'm a Staff+ Engineer with 15+ years of experience driving technical excellence and solving complex systems challenges. Throughout my career, I've combined hands-on technical expertise with strategic vision to deliver innovative solutions that create real business value. I have a proven track record of architectural leadership in distributed systems, event-driven architectures, and developer tooling, including leading the widely-used AVA test runner.
+I'm a product-minded staff-level engineer who cares about what ships. With 15+ years of technical and leadership experience, I combine hands-on technical expertise and strategic vision to create real business value.
 
-After several years in engineering leadership roles, I'm now focused on leveraging my technical depth and leadership experience to drive impactful engineering initiatives as an Individual Contributor. I thrive when collaborating effectively across product, design, and business disciplines to solve challenging technical problems that deliver meaningful outcomes.
+I have a proven track record of architectural leadership in distributed systems, event-driven architectures, and developer tooling, including leading the widely-used AVA test runner.
+
+After several years in engineering leadership roles, I've refocused on leveraging my technical depth and leadership experience to drive impactful engineering initiatives as an Individual Contributor. I thrive when collaborating effectively across product, design, and business disciplines to solve challenging technical problems that deliver meaningful outcomes.
 
 [View my LinkedIn profile](https://www.linkedin.com/in/novemberborn/) or <a data-email="bcd1ddced7fcd2d3cad9d1ded9ceded3ced292d2d9c8">get in touch</a>.
 
@@ -10,14 +12,24 @@ After several years in engineering leadership roles, I'm now focused on leveragi
 
 ## Technologies
 
-Technologies I've worked with most recently, either directly or via my teams, are:
+Technologies I've worked with most recently are:
 
-- Node.js & TypeScript
 - Golang
-- Mobile app development (predominantly React Native, with some Swift & Kotlin)
-- [Google Cloud](https://cloud.google.com) (BigQuery, Cloud Storage, Firestore, IAM, Kubernetes, Pub/Sub)
-- GitOps with [Argo CD](https://argoproj.github.io/cd/) & Config Connector to manage deployments and environments
-- Observability & monitoring through [Honeycomb.io](https://www.honeycomb.io) and [Datadog](https://www.datadoghq.com)
+- Node.js & TypeScript
+- Redpanda
+- PostgreSQL
+- Google Cloud (BigQuery, Cloud Storage, IAM, Kubernetes)
+- GitHub Actions for CI/CD and automation
+
+## Current Involvement
+
+### Road
+
+[Road](https://road.io) powers EV transactions, both its own change point platform as well as whitelabel solutions.
+
+I'm a staff engineer with a focus on the financial side of the business, as well as overall system architecture and engineering practices.
+
+I've built greenfield systems for automating manual billing processes and scaled existing infrastructure to process over 100,000 invoices (€15M+ in invoiced volume) per month, improving compliance, reliability, and operational efficiency.
 
 ## Past Involvements
 
@@ -25,7 +37,7 @@ An overview of the major products I've worked on in the past fifteen-odd years. 
 
 ### Token.com
 
-[_Token.com_](https://token.com) is a mass-market consumer crypto platform summarized as “TikTok for Tokens.”
+[_Token.com_](https://token.com) was a mass-market consumer crypto platform summarized as “TikTok for Tokens.”
 
 It was spun out of [_Monolith_](#monolith), with development starting in early 2021. The product was launched in Brazil, first with a yield-generating token and then pivoting to a custodial token trading platform, before adding social features like posts and videos most easily summarized as “TikTok for Tokens.”
 
